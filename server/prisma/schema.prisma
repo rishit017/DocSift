@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  name      String
+  password  String
+  settings  Json       @default("{}")
+  sessions  Session[]
+  documents Document[]
+  templates Template[]
+  exports   Export[]
+}
+
+model Session {
+  hash    String   @id
+  userId  String
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expires DateTime
+}
+
+model Template {
+  id     String   @id @default(uuid())
+  userId String
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name   String
+  type   String
+  labels String[]
+
+  @@unique([userId, name])
+}
+
+enum State {
+  QUEUED
+  PROCESSING
+  FAILED
+  REVIEW
+  REVIEWED
+}
+
+model Document {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  hash       String
+  ext        String
+  size       Int
+  pages      Int
+  created    DateTime @default(now())
+  updated    DateTime @updatedAt
+  state      State    @default(QUEUED)
+  kind       String   @default("Unknown")
+  method     String   @default("")
+  config     Json
+  extraction Json?
+  draft      Json?
+  tags       String[] @default([])
+  notes      String   @default("")
+  job        Job?
+  exported   Boolean  @default(false)
+
+  @@unique([userId, hash])
+  @@index([userId, created])
+}
+
+model Job {
+  id         String    @id @default(uuid())
+  documentId String    @unique
+  document   Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  attempts   Int       @default(0)
+  available  DateTime? @default(now())
+  lease      String?
+  message    String    @default("")
+
+  @@index([available])
+}
+
+model Export {
+  id      String   @id @default(uuid())
+  userId  String
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name    String
+  count   Int
+  created DateTime @default(now())
+
+  @@index([userId, created])
+}

@@ -1,0 +1,562 @@
+[
+  {
+    "name": "invoice-00.pdf",
+    "mode": "digital",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Northline Supply",
+      "Invoice number": "72000",
+      "Date": "2025-01-14",
+      "Currency": "USD",
+      "Subtotal": "85.00",
+      "Tax": "8.50",
+      "Total": "93.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-01.pdf",
+    "mode": "digital",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Beacon Print",
+      "Invoice number": "72001",
+      "Date": "2025-02-15",
+      "Currency": "INR",
+      "Subtotal": "170.00",
+      "Tax": "17.00",
+      "Total": "187.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-02.pdf",
+    "mode": "digital",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Atlas Works",
+      "Invoice number": "72002",
+      "Date": "2025-03-16",
+      "Currency": "GBP",
+      "Subtotal": "255.00",
+      "Tax": "25.50",
+      "Total": "280.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-03.pdf",
+    "mode": "digital",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Market Street Goods",
+      "Invoice number": "72003",
+      "Date": "2025-04-17",
+      "Currency": "EUR",
+      "Subtotal": "340.00",
+      "Tax": "",
+      "Total": "374.00"
+    },
+    "flags": [
+      "Tax"
+    ]
+  },
+  {
+    "name": "invoice-04.pdf",
+    "mode": "digital",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Northline Supply",
+      "Invoice number": "72004",
+      "Date": "2025-05-18",
+      "Currency": "CAD",
+      "Subtotal": "425.00",
+      "Tax": "42.50",
+      "Total": "467.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-05.pdf",
+    "mode": "digital",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Beacon Print",
+      "Invoice number": "72005",
+      "Date": "2025-04-03",
+      "Currency": "USD",
+      "Subtotal": "510.00",
+      "Tax": "51.00",
+      "Total": "561.00"
+    },
+    "flags": [
+      "Date"
+    ]
+  },
+  {
+    "name": "invoice-06.pdf",
+    "mode": "digital",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Atlas Works",
+      "Invoice number": "72006",
+      "Date": "2025-07-20",
+      "Currency": "INR",
+      "Subtotal": "595.00",
+      "Tax": "59.50",
+      "Total": "654.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-07.pdf",
+    "mode": "digital",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Market Street Goods",
+      "Invoice number": "72007",
+      "Date": "2025-08-21",
+      "Currency": "GBP",
+      "Subtotal": "680.00",
+      "Tax": "68.00",
+      "Total": "748.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-08.pdf",
+    "mode": "digital",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Northline Supply",
+      "Invoice number": "72008",
+      "Date": "2025-09-22",
+      "Currency": "EUR",
+      "Subtotal": "765.00",
+      "Tax": "76.50",
+      "Total": ""
+    },
+    "flags": [
+      "Total"
+    ]
+  },
+  {
+    "name": "invoice-09.pdf",
+    "mode": "digital",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Beacon Print",
+      "Invoice number": "72009",
+      "Date": "2025-10-23",
+      "Currency": "CAD",
+      "Subtotal": "850.00",
+      "Tax": "85.00",
+      "Total": "935.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-10.png",
+    "mode": "image",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Atlas Works",
+      "Invoice number": "72010",
+      "Date": "2025-11-24",
+      "Currency": "USD",
+      "Subtotal": "935.00",
+      "Tax": "93.50",
+      "Total": "1028.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-11.png",
+    "mode": "image",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Market Street Goods",
+      "Invoice number": "72011",
+      "Date": "2025-12-25",
+      "Currency": "INR",
+      "Subtotal": "1020.00",
+      "Tax": "102.00",
+      "Total": "1122.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-12.png",
+    "mode": "image",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Northline Supply",
+      "Invoice number": "72012",
+      "Date": "2025-01-14",
+      "Currency": "GBP",
+      "Subtotal": "1105.00",
+      "Tax": "",
+      "Total": "1215.50"
+    },
+    "flags": [
+      "Tax"
+    ]
+  },
+  {
+    "name": "invoice-13.png",
+    "mode": "image",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Beacon Print",
+      "Invoice number": "72013",
+      "Date": "2025-02-15",
+      "Currency": "EUR",
+      "Subtotal": "1190.00",
+      "Tax": "119.00",
+      "Total": "1309.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-14.pdf",
+    "mode": "scan",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Atlas Works",
+      "Invoice number": "72014",
+      "Date": "2025-04-03",
+      "Currency": "CAD",
+      "Subtotal": "1275.00",
+      "Tax": "127.50",
+      "Total": "1402.50"
+    },
+    "flags": [
+      "Date"
+    ]
+  },
+  {
+    "name": "invoice-15.pdf",
+    "mode": "scan",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Market Street Goods",
+      "Invoice number": "72015",
+      "Date": "2025-04-17",
+      "Currency": "USD",
+      "Subtotal": "1360.00",
+      "Tax": "136.00",
+      "Total": "1496.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-16.pdf",
+    "mode": "scan",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Northline Supply",
+      "Invoice number": "72016",
+      "Date": "2025-05-18",
+      "Currency": "INR",
+      "Subtotal": "1445.00",
+      "Tax": "144.50",
+      "Total": "1589.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "invoice-17.pdf",
+    "mode": "scan",
+    "kind": "Invoice",
+    "expected": {
+      "Vendor": "Beacon Print",
+      "Invoice number": "72017",
+      "Date": "2025-06-19",
+      "Currency": "GBP",
+      "Subtotal": "1530.00",
+      "Tax": "153.00",
+      "Total": "1683.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-00.pdf",
+    "mode": "digital",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Northline Supply",
+      "Receipt number": "72018",
+      "Date": "2025-01-14",
+      "Currency": "USD",
+      "Subtotal": "1615.00",
+      "Tax": "161.50",
+      "Total": "1776.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-01.pdf",
+    "mode": "digital",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Beacon Print",
+      "Receipt number": "72019",
+      "Date": "2025-02-15",
+      "Currency": "INR",
+      "Subtotal": "1700.00",
+      "Tax": "170.00",
+      "Total": "1870.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-02.pdf",
+    "mode": "digital",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Atlas Works",
+      "Receipt number": "72020",
+      "Date": "2025-03-16",
+      "Currency": "GBP",
+      "Subtotal": "1785.00",
+      "Tax": "178.50",
+      "Total": "1963.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-03.pdf",
+    "mode": "digital",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Market Street Goods",
+      "Receipt number": "72021",
+      "Date": "2025-04-17",
+      "Currency": "EUR",
+      "Subtotal": "1870.00",
+      "Tax": "",
+      "Total": "2057.00"
+    },
+    "flags": [
+      "Tax"
+    ]
+  },
+  {
+    "name": "receipt-04.pdf",
+    "mode": "digital",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Northline Supply",
+      "Receipt number": "72022",
+      "Date": "2025-05-18",
+      "Currency": "CAD",
+      "Subtotal": "1955.00",
+      "Tax": "195.50",
+      "Total": "2150.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-05.pdf",
+    "mode": "digital",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Beacon Print",
+      "Receipt number": "72023",
+      "Date": "2025-04-03",
+      "Currency": "USD",
+      "Subtotal": "2040.00",
+      "Tax": "204.00",
+      "Total": "2244.00"
+    },
+    "flags": [
+      "Date"
+    ]
+  },
+  {
+    "name": "receipt-06.pdf",
+    "mode": "digital",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Atlas Works",
+      "Receipt number": "72024",
+      "Date": "2025-07-20",
+      "Currency": "INR",
+      "Subtotal": "2125.00",
+      "Tax": "212.50",
+      "Total": "2337.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-07.pdf",
+    "mode": "digital",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Market Street Goods",
+      "Receipt number": "72025",
+      "Date": "2025-08-21",
+      "Currency": "GBP",
+      "Subtotal": "2210.00",
+      "Tax": "221.00",
+      "Total": "2431.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-08.pdf",
+    "mode": "digital",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Northline Supply",
+      "Receipt number": "72026",
+      "Date": "2025-09-22",
+      "Currency": "EUR",
+      "Subtotal": "2295.00",
+      "Tax": "229.50",
+      "Total": ""
+    },
+    "flags": [
+      "Total"
+    ]
+  },
+  {
+    "name": "receipt-09.pdf",
+    "mode": "digital",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Beacon Print",
+      "Receipt number": "72027",
+      "Date": "2025-10-23",
+      "Currency": "CAD",
+      "Subtotal": "2380.00",
+      "Tax": "238.00",
+      "Total": "2618.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-10.png",
+    "mode": "image",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Atlas Works",
+      "Receipt number": "72028",
+      "Date": "2025-11-24",
+      "Currency": "USD",
+      "Subtotal": "2465.00",
+      "Tax": "246.50",
+      "Total": "2711.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-11.png",
+    "mode": "image",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Market Street Goods",
+      "Receipt number": "72029",
+      "Date": "2025-12-25",
+      "Currency": "INR",
+      "Subtotal": "2550.00",
+      "Tax": "255.00",
+      "Total": "2805.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-12.png",
+    "mode": "image",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Northline Supply",
+      "Receipt number": "72030",
+      "Date": "2025-01-14",
+      "Currency": "GBP",
+      "Subtotal": "2635.00",
+      "Tax": "",
+      "Total": "2898.50"
+    },
+    "flags": [
+      "Tax"
+    ]
+  },
+  {
+    "name": "receipt-13.png",
+    "mode": "image",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Beacon Print",
+      "Receipt number": "72031",
+      "Date": "2025-02-15",
+      "Currency": "EUR",
+      "Subtotal": "2720.00",
+      "Tax": "272.00",
+      "Total": "2992.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-14.pdf",
+    "mode": "scan",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Atlas Works",
+      "Receipt number": "72032",
+      "Date": "2025-04-03",
+      "Currency": "CAD",
+      "Subtotal": "2805.00",
+      "Tax": "280.50",
+      "Total": "3085.50"
+    },
+    "flags": [
+      "Date"
+    ]
+  },
+  {
+    "name": "receipt-15.pdf",
+    "mode": "scan",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Market Street Goods",
+      "Receipt number": "72033",
+      "Date": "2025-04-17",
+      "Currency": "USD",
+      "Subtotal": "2890.00",
+      "Tax": "289.00",
+      "Total": "3179.00"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-16.pdf",
+    "mode": "scan",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Northline Supply",
+      "Receipt number": "72034",
+      "Date": "2025-05-18",
+      "Currency": "INR",
+      "Subtotal": "2975.00",
+      "Tax": "297.50",
+      "Total": "3272.50"
+    },
+    "flags": []
+  },
+  {
+    "name": "receipt-17.pdf",
+    "mode": "scan",
+    "kind": "Receipt",
+    "expected": {
+      "Vendor": "Beacon Print",
+      "Receipt number": "72035",
+      "Date": "2025-06-19",
+      "Currency": "GBP",
+      "Subtotal": "3060.00",
+      "Tax": "306.00",
+      "Total": "3366.00"
+    },
+    "flags": []
+  }
+]

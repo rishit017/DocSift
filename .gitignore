@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+.env
+.local/
+dist/
+__pycache__/
+*.log
+*.pyc
+
+/DocSift.zip

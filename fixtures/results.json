@@ -1,0 +1,96 @@
+{
+  "scores": {
+    "Invoice": {
+      "classified": 18,
+      "digital": 68,
+      "digital targets": 70,
+      "Vendor": 17,
+      "Vendor targets": 18,
+      "populated": 120,
+      "populated targets": 123,
+      "Invoice number": 17,
+      "Invoice number targets": 18,
+      "Date": 18,
+      "Date targets": 18,
+      "Currency": 18,
+      "Currency targets": 18,
+      "Subtotal": 18,
+      "Subtotal targets": 18,
+      "Tax": 18,
+      "Tax targets": 18,
+      "Total": 17,
+      "Total targets": 18,
+      "blank": 3,
+      "blank targets": 3,
+      "image": 28,
+      "image targets": 28,
+      "scan": 27,
+      "scan targets": 28
+    },
+    "Receipt": {
+      "classified": 18,
+      "digital": 68,
+      "digital targets": 70,
+      "Vendor": 17,
+      "Vendor targets": 18,
+      "populated": 120,
+      "populated targets": 123,
+      "Receipt number": 17,
+      "Receipt number targets": 18,
+      "Date": 18,
+      "Date targets": 18,
+      "Currency": 18,
+      "Currency targets": 18,
+      "Subtotal": 18,
+      "Subtotal targets": 18,
+      "Tax": 18,
+      "Tax targets": 18,
+      "Total": 17,
+      "Total targets": 18,
+      "blank": 3,
+      "blank targets": 3,
+      "image": 28,
+      "image targets": 28,
+      "scan": 27,
+      "scan targets": 28
+    }
+  },
+  "mismatches": [
+    [
+      "invoice-06.pdf",
+      "Vendor",
+      "Atlas Works",
+      ""
+    ],
+    [
+      "invoice-07.pdf",
+      "Total",
+      "748.00",
+      ""
+    ],
+    [
+      "invoice-16.pdf",
+      "Invoice number",
+      "72016",
+      ""
+    ],
+    [
+      "receipt-06.pdf",
+      "Vendor",
+      "Atlas Works",
+      ""
+    ],
+    [
+      "receipt-07.pdf",
+      "Total",
+      "2431.00",
+      ""
+    ],
+    [
+      "receipt-16.pdf",
+      "Receipt number",
+      "72034",
+      ""
+    ]
+  ]
+}
