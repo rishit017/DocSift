@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Download, Trash2 } from "lucide-react";
-import { api, dateTime, fmt, Theme } from "./common";
+import { api, dateTime, fmt } from "./common";
 import { useDesk } from "./main";
 import { kinds } from "../shared/schema";
 export function SettingsPage() {
@@ -84,8 +84,6 @@ export function SettingsPage() {
           <button className="primary">Save settings</button>
         </form>
         <div className="stack box">
-          <h3>Appearance</h3>
-          <Theme label />
           <h3>Storage</h3>
           {status && (
             <>

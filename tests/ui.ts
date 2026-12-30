@@ -35,14 +35,36 @@ const email = randomUUID() + "@example.org",
 try {
   await page.goto("http://127.0.0.1:5173/", { waitUntil: "networkidle" });
   await shot("home");
-  await btn("Next sample").click();
-  await page.getByText("North Press").first().waitFor();
-  await page.setViewportSize({ width: 390, height: 844 });
-  await shot("mobile");
-  await btn("Dark mode").click();
+  await btn("Product").focus();
+  await page.keyboard.press("ArrowDown");
+  await page.locator("#products a").first().waitFor();
+  await page.keyboard.press("Escape");
+  await page.locator("#products").waitFor({ state: "hidden" });
+  await page.locator(".selector button").first().focus();
+  await page.keyboard.press("ArrowDown");
+  await page.getByRole("heading", { name: "Read printed text" }).waitFor();
+  await label("Receipt date").fill("2025-03-04");
+  await btn("Confirm and preview row").click();
+  await page
+    .getByText("72032,Atlas Works,2025-03-04", { exact: false })
+    .waitFor();
+  await page.evaluate(() => localStorage.setItem("theme", "dark"));
   await page.reload({ waitUntil: "networkidle" });
-  await shot("dark");
-  await btn("Light mode").click();
+  assert.equal(
+    await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
+    "rgb(248, 248, 246)",
+  );
+  for (const width of [768, 320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.evaluate(() => scrollTo(0, 0));
+    await shot("mobile" + width);
+    await btn("Menu").click();
+    await btn("Product").click();
+    await page.locator("#products a").last().waitFor();
+    await shot("nav" + width);
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+  }
   await page.getByRole("link", { name: "Launch workspace" }).last().click();
   await label("Name").fill("Avery Ellis");
   await label("Email").fill(email);
@@ -99,9 +121,9 @@ try {
   await page
     .locator(".canvas img")
     .evaluate((el: HTMLImageElement) => el.decode());
-  await btn("Dark mode").click();
+
   await shot("reviewmobile");
-  await btn("Light mode").click();
+
   await btn("Mark reviewed").click();
   await btn("Reopen for review").click();
   await btn("Mark reviewed").click();

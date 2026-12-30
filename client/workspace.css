@@ -40,7 +40,7 @@ aside > a:hover {
 }
 aside > a.active {
   background: var(--soft);
-  color: var(--blue);
+  color: var(--accent);
   font-weight: 650;
 }
 aside > a small {
@@ -60,7 +60,7 @@ aside > a small {
 }
 .account > span {
   background: var(--soft);
-  color: var(--blue);
+  color: var(--accent);
   padding: 8px 12px;
   border-radius: 50%;
 }
@@ -102,7 +102,7 @@ aside > a small {
   margin: auto;
 }
 .work h2 {
-  font-size: clamp(40px, 4vw, 54px);
+  font-size: clamp(28px, 3vw, 36px);
 }
 .work h3 {
   font-size: 17px;
@@ -113,7 +113,7 @@ aside > a small {
 .editor {
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 5px;
   overflow: hidden;
 }
 .counts {
@@ -167,7 +167,7 @@ aside > a small {
 }
 .chart span {
   display: block;
-  background: var(--blue);
+  background: var(--accent);
   margin-block: 6px;
 }
 .statline {
@@ -250,7 +250,7 @@ aside > a small {
   gap: 7px;
   font-size: 13px;
   font-weight: 560;
-  color: var(--blue);
+  color: var(--accent);
 }
 .status:before {
   content: "";
@@ -279,7 +279,7 @@ aside > a small {
 .drop svg {
   width: 30px;
   height: 30px;
-  color: var(--blue);
+  color: var(--accent);
 }
 dialog {
   background: var(--paper);
@@ -309,7 +309,7 @@ dialog::backdrop,
 .drop.over,
 .drop:focus-within {
   background: var(--soft);
-  border-color: var(--blue);
+  border-color: var(--accent);
 }
 .drop input {
   position: absolute;
@@ -328,7 +328,7 @@ dialog::backdrop,
 progress {
   width: 100%;
   height: 6px;
-  accent-color: var(--blue);
+  accent-color: var(--accent);
 }
 .toast {
   position: fixed;
@@ -337,7 +337,7 @@ progress {
   transform: translateX(-50%);
   background: var(--ink);
   color: var(--bg);
-  border-radius: 7px;
+  border-radius: 5px;
   padding: 12px 18px;
   z-index: 10;
 }
@@ -355,7 +355,7 @@ label.row {
   font-weight: 450;
 }
 input[type="checkbox"] {
-  accent-color: var(--blue);
+  accent-color: var(--accent);
   height: 16px;
   width: 16px;
   flex-shrink: 0;
@@ -434,7 +434,7 @@ fieldset {
   text-align: left;
 }
 .evidence:hover {
-  color: var(--blue);
+  color: var(--accent);
 }
 .item {
   display: grid;
@@ -598,5 +598,68 @@ fieldset {
   }
   .item input {
     padding: 5px;
+  }
+}
+
+.shell {
+  font-variant-numeric: tabular-nums;
+}
+.work .counts b,
+.work .docrow small,
+.work .chart,
+.editor label,
+.evidence,
+.canvas pre,
+.work .status,
+.statline small,
+.editor input {
+  font-family: var(--mono);
+}
+.editor label,
+.work .status {
+  font-size: 12px;
+}
+.work .counts b {
+  font-weight: 400;
+}
+.docrow,
+.shell a {
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.auth form,
+.viewer,
+.editor {
+  box-shadow: var(--shadow);
+}
+.auth .logo,
+.shell .logo {
+  font-size: 22px;
+}
+.auth form {
+  padding: clamp(16px, 5vw, 32px);
+}
+@media (max-width: 400px) {
+  .work > header {
+    padding: 0 8px;
+  }
+  .tools label {
+    width: 100%;
+  }
+  .work main {
+    padding: 12px;
+  }
+  .actions button {
+    font-size: 12px;
+  }
+  .counts a {
+    padding: 7px;
+  }
+  .tools select {
+    flex: 1;
+  }
+  .split {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

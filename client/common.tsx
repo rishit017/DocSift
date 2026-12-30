@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { Moon, Sun } from "lucide-react";
-import { useState, useEffect } from "react";
+
 export class Failure extends Error {
   constructor(
     message: string,
@@ -53,31 +52,6 @@ export function Logo() {
       </svg>
       DocSift
     </Link>
-  );
-}
-export function Theme({ label = false }) {
-  const [dark, set] = useState(localStorage.theme === "dark");
-  useEffect(() => {
-    const sync = () => set(localStorage.theme === "dark");
-    window.addEventListener("docsift-theme", sync);
-    return () => window.removeEventListener("docsift-theme", sync);
-  }, []);
-  const name = dark ? "Light mode" : "Dark mode";
-  return (
-    <button
-      className="plain"
-      title={name}
-      aria-label={name}
-      onClick={() => {
-        document.documentElement.dataset.theme = localStorage.theme = dark
-          ? "light"
-          : "dark";
-        window.dispatchEvent(new Event("docsift-theme"));
-      }}
-    >
-      {dark ? <Sun /> : <Moon />}
-      {label && name}
-    </button>
   );
 }
 export const dateTime = (s: string) =>

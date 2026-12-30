@@ -24,7 +24,7 @@ import {
   Upload,
   ChevronRight,
 } from "lucide-react";
-import { Logo, Theme, api, Loading } from "./common";
+import { Logo, api, Loading } from "./common";
 import { Public, Auth } from "./public";
 import { Queue, Uploader } from "./queue";
 import { Review } from "./review";
@@ -176,7 +176,7 @@ function Shell() {
             ? "Document review"
             : nav.find(([k]) => pathname === "/" + k)?.[1]}
           <div className="grow" />
-          <Theme />
+
           {!id && (
             <button className="primary" onClick={ctx.openUpload}>
               <Upload />

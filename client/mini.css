@@ -1,0 +1,295 @@
+.mini {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  height: 155px;
+  margin-bottom: 22px;
+  font: clamp(11px, 3.7cqw, 14px) var(--mono);
+  color: var(--accent);
+  position: relative;
+}
+.stageArt .mini {
+  margin: 0;
+  font-size: clamp(12px, 3.8cqw, 19px);
+}
+.filegroup {
+  display: flex;
+  gap: 0.8em;
+  position: relative;
+}
+.file,
+.scanpaper,
+.verify,
+.extractlist,
+.proof span {
+  border: 1px solid #b9c8be;
+  box-shadow: var(--shadow);
+  background: white;
+  border-radius: 3px;
+  padding: 1em;
+}
+.file {
+  width: 5em;
+  height: 6.6em;
+  padding: 0.8em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  justify-content: flex-end;
+  animation: feed 5s infinite;
+}
+.file i {
+  height: 1px;
+  background: #c1cbc5;
+}
+.file b {
+  font-weight: 400;
+  text-align: center;
+  background: var(--soft);
+  margin-top: 0.3em;
+}
+.formats {
+  mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent);
+}
+.formats .filegroup {
+  animation: move 6s ease-in-out infinite;
+}
+.formats .file {
+  animation: label 6s infinite;
+}
+.filegroup .file:nth-child(2) {
+  animation-delay: 0.55s;
+}
+.filegroup .file:nth-child(3) {
+  animation-delay: 1.1s;
+}
+.upload .filegroup:after {
+  content: "";
+  position: absolute;
+  inset: 93% -5% -22%;
+  background: #e3eee9;
+  border: 1px solid #90aa9c;
+  box-shadow: var(--shadow);
+}
+.scanpaper {
+  position: relative;
+  line-height: 1.8;
+  animation: clarify 5s infinite;
+}
+.scanpaper i {
+  position: absolute;
+  background: #539c8233;
+  height: 19%;
+  left: -6%;
+  width: 112%;
+  top: 0;
+  border-bottom: 2px solid var(--accent);
+  animation: read 5s infinite;
+}
+.extractlist {
+  width: 16em;
+  padding: 0.5em;
+}
+.extractlist div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.36em;
+  animation: highlight 5s infinite;
+}
+.extractlist b {
+  font-weight: 400;
+}
+.extractlist div:nth-child(2) {
+  animation-delay: 0.7s;
+}
+.extractlist div:nth-child(3) {
+  animation-delay: 1.4s;
+}
+.extractlist div:nth-child(4) {
+  animation-delay: 2.1s;
+}
+.proof {
+  display: flex;
+  align-items: center;
+  font-size: 0.92em;
+}
+.proof span {
+  padding: 0.7em;
+  line-height: 2;
+  animation: highlight 5s infinite;
+}
+.proof i {
+  width: 2em;
+  height: 1px;
+  background: var(--accent);
+  animation: sweep 5s infinite;
+  transform-origin: left;
+}
+.review .proof span:last-child {
+  color: var(--warn);
+  border-color: currentColor;
+}
+.verify {
+  position: relative;
+  padding-bottom: 4em;
+}
+.verify div {
+  position: absolute;
+  bottom: 1em;
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  color: var(--warn);
+  animation: verify 6s infinite;
+}
+.verify div:last-child {
+  color: var(--ok);
+  animation-delay: -3s;
+  opacity: 0;
+}
+.export .file {
+  animation-name: fold;
+}
+.mini *,
+.mini *:before,
+.mini *:after {
+  animation-play-state: paused !important;
+}
+.visible.cell .mini *,
+.visible .selected .mini * {
+  animation-play-state: running !important;
+}
+.cell .mini {
+  transition: transform 0.35s;
+}
+.cell:is(:hover, :focus) .mini {
+  transform: translateY(-4px);
+}
+@keyframes move {
+  0%,
+  100% {
+    transform: translateX(-24%);
+  }
+  50% {
+    transform: translateX(24%);
+  }
+}
+@keyframes feed {
+  0%,
+  100% {
+    transform: translateY(-25%);
+    opacity: 0;
+  }
+  20%,
+  60% {
+    transform: none;
+    opacity: 1;
+  }
+  82% {
+    transform: translateY(10%);
+    opacity: 0;
+  }
+}
+@keyframes label {
+  25%,
+  52% {
+    color: #19332f;
+    background: #e1eee7;
+    transform: translateY(-6px);
+  }
+}
+@keyframes read {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  76% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    top: 80%;
+    opacity: 0;
+  }
+}
+@keyframes clarify {
+  0%,
+  100% {
+    filter: blur(1px);
+  }
+  55%,
+  88% {
+    filter: none;
+  }
+}
+@keyframes highlight {
+  15%,
+  42% {
+    background: #d8eee5;
+    color: #24483e;
+  }
+  65% {
+    background: white;
+  }
+}
+@keyframes verify {
+  0%,
+  48%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  42% {
+    opacity: 1;
+  }
+}
+@keyframes fold {
+  0%,
+  100% {
+    transform: scaleY(0.15);
+    opacity: 0.35;
+  }
+  25%,
+  70% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanpaper i {
+    top: 40%;
+  }
+  .verify div:first-child {
+    display: none;
+  }
+  .verify div:last-child {
+    opacity: 1;
+  }
+}
+
+.exportline {
+  position: absolute;
+  top: 110%;
+  width: 100%;
+  text-align: center;
+  font-size: 0.84em;
+}
+.stageArt .review .proof span {
+  animation-delay: 0s;
+}
+.stageArt .export .exportline {
+  animation: arrive 0.65s;
+}
+.stageArt .extractlist b {
+  animation: arrive 0.8s both;
+}
+.stageArt .extractlist div:nth-child(2) b {
+  animation-delay: 0.3s;
+}
+.stageArt .extractlist div:nth-child(3) b {
+  animation-delay: 0.6s;
+}
+.stageArt .extractlist div:nth-child(4) b {
+  animation-delay: 0.9s;
+}
