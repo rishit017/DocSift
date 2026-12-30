@@ -96,7 +96,10 @@ export function workers() {
     } catch {
       console.error("Job interrupted. Checking leases again.");
     }
-    setTimeout(work, busy ? 10 : 850);
+    setTimeout(
+      work,
+      busy ? 10 : process.env.NODE_ENV === "production" ? 5000 : 850,
+    );
   }
   for (
     let i = 0;

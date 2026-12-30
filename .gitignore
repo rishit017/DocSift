@@ -8,3 +8,6 @@ __pycache__/
 *.pyc
 
 /DocSift.zip
+
+.env.*
+!.env.example

@@ -50,13 +50,34 @@ auth.post(["/register", "/login"], async (req, res) => {
   const { email, password } = credentials.parse(req.body);
   let user;
   if (req.path === "/register") {
+    if (process.env.NODE_ENV === "production") {
+      const expected = process.env.DEMO_INVITE_CODE;
+      const supplied = req.body.invite;
+      if (
+        !expected ||
+        typeof supplied !== "string" ||
+        !timingSafeEqual(
+          Buffer.from(digest(expected)),
+          Buffer.from(digest(supplied)),
+        )
+      )
+        throw new Problem(403, "A valid invitation is required for this demo.");
+    }
     const salt = secret();
-    user = await db.user.create({
-      data: {
-        email,
-        name: name.parse(req.body.name),
-        password: salt + ":" + (await derive(password, salt)).toString("hex"),
-      },
+    const hashed = salt + ":" + (await derive(password, salt)).toString("hex");
+    user = await db.$transaction(async (tx) => {
+      if (process.env.NODE_ENV === "production") {
+        await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(9041044488::bigint)`;
+        if ((await tx.user.count()) >= 10)
+          throw new Problem(429, "This invited demo is full.");
+      }
+      return tx.user.create({
+        data: {
+          email,
+          name: name.parse(req.body.name),
+          password: hashed,
+        },
+      });
     });
   } else {
     user = await db.user.findUnique({ where: { email } });

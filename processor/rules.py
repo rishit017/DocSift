@@ -29,6 +29,53 @@ def normal_date(value):
     return '', 'Unrecognized date'
 
 
+def financial_metadata(kind, lines):
+    """Read identifiers and issue dates only where the source labels them."""
+    number = kind + ' number'
+    id_label = kind + r'\s+(?:number|no\.?|id)'
+    date_label = r'(?:' + kind + r' |transaction )?date|issued(?: on)?'
+    id_pair = re.compile(r'(?:' + id_label + r'\s*(?:[:#]|\s)|' + kind + r'\s*[:#])\s*(.+)', re.I)
+    date_pair = re.compile(r'(?:' + date_label + r')\s*(?:[:#]|\s)\s*(.+)', re.I)
+    matches = {number: [], 'Date': []}
+
+    def add(key, raw, page, evidence):
+        if key == 'Date':
+            value, issue = normal_date(raw)
+        else:
+            # A header row or descriptive phrase is not an identifier.
+            valid = re.fullmatch(r'[\w][\w./-]{0,63}', raw) and raw.casefold() not in {
+                'date', 'number', 'invoice', 'receipt', 'total', 'id', 'no', 'due', 'reference'}
+            value, issue = (raw, '') if valid else ('', 'Unrecognized identifier')
+        for line in evidence:
+            matches[key].append((value, page, line, issue))
+
+    for i, (page, line) in enumerate(lines):
+        cells = re.split(r'(?: {2,}|	+)', line)
+        keys = [number if re.fullmatch(id_label, cell, re.I) else
+                'Date' if re.fullmatch(date_label, cell, re.I) else None for cell in cells]
+        if number in keys and 'Date' in keys:
+            # Never borrow values from another page or from a shifted/ragged row.
+            if keys.count(number) == keys.count('Date') == 1 and i + 1 < len(lines):
+                next_page, row = lines[i + 1]
+                cols = re.split(r'(?: {2,}|	+)', row)
+                if next_page == page and len(cols) == len(keys) and normal_date(cols[keys.index('Date')])[0]:
+                    for key, raw in zip(keys, cols):
+                        if key:
+                            add(key, raw, page, (line, row))
+            continue
+        # Include whole-line pairs for 'Invoice number:   A123', but never
+        # consume a neighbouring column as part of the value.
+        for key, rx in ((number, id_pair), ('Date', date_pair)):
+            pairs = [m for cell in cells if (m := rx.fullmatch(cell))]
+            if not pairs and len(cells) == 2 and cells[0].endswith((':', '#')):
+                m = rx.fullmatch(line)
+                if m:
+                    pairs = [m]
+            for m in pairs:
+                add(key, m[1].strip(), page, (line,))
+    return matches
+
+
 def parse(pages, template=None):
     lines = [(p, s.strip()[:500]) for p, text in enumerate(pages, 1)
              for s in text.splitlines() if s.strip()][:4000]
@@ -71,9 +118,8 @@ def parse(pages, template=None):
 
     if kind in ('Invoice', 'Receipt'):
         labeled('Vendor', 'vendor|supplier|seller|merchant|store|from')
-        labeled('Invoice number' if kind == 'Invoice' else 'Receipt number',
-                kind + r'\s*(?:number|no\.?|id)|' + kind + r'(?=\s*[:#])')
-        labeled('Date', r'(?:invoice |receipt |transaction )?date|issued(?: on)?', True)
+        for key, matches in financial_metadata(kind, lines).items():
+            collect(key, matches)
         currencies = []
         for p, line in lines:
             for code in re.findall(r'\b(?:' + CODE + r')\b|[€£₹]', line.upper()):

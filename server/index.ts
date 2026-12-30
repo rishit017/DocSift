@@ -1,15 +1,27 @@
 import "dotenv/config";
 import express, { type ErrorRequestHandler } from "express";
+import { resolve } from "node:path";
 import helmet from "helmet";
 import { Prisma } from "@prisma/client";
 import { ZodError } from "zod";
-import { Problem, origin } from "./core";
+import { Problem, origin, db, processFile } from "./core";
 import auth from "./auth";
 import documents from "./documents";
 import exportsApi from "./exports";
 import { workers } from "./jobs";
 const app = express();
-app.use(helmet(), (req, res, next) => {
+const hosted = process.env.NODE_ENV === "production";
+app.disable("x-powered-by");
+app.use(helmet());
+app.get("/healthz", async (_req, res) => {
+  try {
+    await Promise.all([db.$queryRaw`SELECT 1`, processFile("health")]);
+    res.status(200).send("ready");
+  } catch {
+    res.status(503).send("unavailable");
+  }
+});
+app.use("/api", (req, res, next) => {
   res.set("Cache-Control", "private, no-store");
   if (
     req.headers.host !== new URL(origin).host ||
@@ -22,6 +34,17 @@ app.use(helmet(), (req, res, next) => {
 });
 app.use("/api", express.json({ limit: "160kb" }), auth, documents);
 app.use("/api/exports", exportsApi);
+if (hosted) {
+  const dir = resolve("client/dist");
+  app.use(express.static(dir, { index: false, dotfiles: "deny" }));
+  app.get(/^(?!\/api(?:\/|$))[^.]*$/, (req, res, next) =>
+    req.accepts("html")
+      ? res
+          .set("Cache-Control", "no-cache")
+          .sendFile(resolve(dir, "index.html"))
+      : next(),
+  );
+}
 app.use((_req, res) => {
   res.status(404).json({ error: "Route not found." });
 });
@@ -53,4 +76,8 @@ const errors: ErrorRequestHandler = (err, req, res, next) => {
     .json({ error: issue.message, existing: issue.existing });
 };
 app.use(errors);
-app.listen(4100, "127.0.0.1", workers);
+app.listen(
+  hosted ? Number(process.env.PORT || 10000) : 4100,
+  hosted ? "0.0.0.0" : "127.0.0.1",
+  workers,
+);

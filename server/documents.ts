@@ -48,14 +48,12 @@ routes.get("/templates", async (req, res) => {
   );
 });
 routes.post("/templates", async (req, res) => {
-  res
-    .status(201)
-    .json(
-      await db.template.create({
-        data: { ...template.parse(req.body), userId: req.account.id },
-        omit: { userId: true },
-      }),
-    );
+  res.status(201).json(
+    await db.template.create({
+      data: { ...template.parse(req.body), userId: req.account.id },
+      omit: { userId: true },
+    }),
+  );
 });
 routes.delete("/templates/:id", async (req, res) => {
   await db.template.delete({ where: where(req) });
@@ -116,18 +114,36 @@ routes.post(
     const key = randomUUID();
     await store(key, data);
     try {
-      await db.document.create({
-        data: {
-          id: key,
-          userId,
-          name,
-          hash,
-          ext,
-          pages,
-          size: data.length,
-          config: { ocr: settings.ocr, template: chosen },
-          job: { create: {} },
-        },
+      await db.$transaction(async (tx) => {
+        if (process.env.NODE_ENV === "production") {
+          await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${userId})::bigint)`;
+          const used = await tx.document.aggregate({
+            where: { userId },
+            _count: true,
+            _sum: { size: true },
+          });
+          if (
+            used._count >= 20 ||
+            (used._sum.size || 0) + data.length > 25 * 1024 * 1024
+          )
+            throw new Problem(
+              429,
+              "Demo limit: 20 documents or 25 MB. Delete an old document first.",
+            );
+        }
+        await tx.document.create({
+          data: {
+            id: key,
+            userId,
+            name,
+            hash,
+            ext,
+            pages,
+            size: data.length,
+            config: { ocr: settings.ocr, template: chosen },
+            job: { create: {} },
+          },
+        });
       });
     } catch (e) {
       await erase(key);

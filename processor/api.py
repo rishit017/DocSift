@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException, Header, Body, Response
 from .engine import DATA
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-slots = threading.BoundedSemaphore(3)
+slots = threading.BoundedSemaphore(1 if os.getenv("NODE_ENV") == "production" else 3)
 token = os.environ['PROCESSOR_TOKEN']
 
 

@@ -54,6 +54,16 @@ export function Auth() {
           />
           {register && <small>Use at least 10 characters.</small>}
         </label>
+        {register && import.meta.env.PROD && (
+          <label>
+            Demo invitation
+            <input name="invite" type="password" autoComplete="off" required />
+            <small>
+              Invite-only portfolio demo. Use sample documents, not personal or
+              confidential files.
+            </small>
+          </label>
+        )}
         {error && <div role="alert">{error}</div>}
         <button disabled={busy} className="primary">
           {busy ? "Please wait…" : register ? "Create account" : "Sign in"}{" "}

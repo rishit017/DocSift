@@ -70,3 +70,30 @@ class ReaderTests(unittest.TestCase):
             self.assertEqual(result['kind'], kind)
             self.assertTrue(result['values'][key])
             self.assertEqual(result['methods'], ['PDF text','PDF text'])
+
+    def test_wide_metadata_with_other_columns(self):
+        result = parse(['Invoice\nSome company   Invoice: X-74\nSome street   Date: 2026-04-22\nSome town   Due date: 2026-05-01'])
+        self.assertEqual(result['values']['Invoice number'], 'X-74')
+        self.assertEqual(result['values']['Date'], '2026-04-22')
+        self.assertFalse(result['values']['Vendor'])
+        self.assertEqual(result['evidence']['Date'][0]['line'], 'Some street   Date: 2026-04-22')
+
+    def test_summary_header_and_row(self):
+        heading = 'Invoice Number   Invoice Date   Invoice Due Date   Charges'
+        row = '7392   8/21/2025   9/21/2025   $10.50'
+        result = parse([heading + '\n' + row])
+        self.assertEqual(result['values']['Invoice number'], '7392')
+        self.assertEqual(result['values']['Date'], '2025-08-21')
+        self.assertFalse(result['values']['Total'])
+        self.assertEqual([e['line'] for e in result['evidence']['Date']], [heading, row])
+        for pages in ([heading], [heading, row], [heading + '\n7392  8/21/2025'],
+                      ['Invoice Number Invoice Date']):
+            result = parse(pages)
+            self.assertFalse(result['values']['Invoice number'])
+            self.assertIn('Invoice number', result['flags'])
+
+    def test_unlabelled_scan_and_conflict(self):
+        self.assertEqual(parse(['Market Street\n6/10/2019\nSales associate: Pat\n$99.00'])['kind'], 'Unknown')
+        result = parse(['Invoice\nOffice   Invoice: A-1\nOffice   Invoice: B-1'])
+        self.assertEqual(result['values']['Invoice number'], '')
+        self.assertEqual(result['flags']['Invoice number'], 'Conflicting matches')
