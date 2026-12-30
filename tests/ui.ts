@@ -43,13 +43,20 @@ try {
   await page.locator(".selector button").first().focus();
   await page.keyboard.press("ArrowDown");
   await page.getByRole("heading", { name: "Read printed text" }).waitFor();
+  await page.locator(".heroActions a[href='#sample']").click();
+  await page.getByLabel("March 4, 2025").check();
+  assert.equal(await label("Receipt date").inputValue(), "2025-03-04");
+  await btn("Confirm and preview row").click();
+  await btn("Date confirmed").waitFor();
+  await btn("Reset").click();
+  assert.equal(await label("Receipt date").inputValue(), "2025-04-03");
   await label("Receipt date").fill("2025-03-04");
   await btn("Confirm and preview row").click();
   await page
     .getByText("72032,Atlas Works,2025-03-04", { exact: false })
     .waitFor();
   await page.evaluate(() => localStorage.setItem("theme", "dark"));
-  await page.reload({ waitUntil: "networkidle" });
+  await page.goto("http://127.0.0.1:5173/", { waitUntil: "networkidle" });
   assert.equal(
     await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
     "rgb(248, 248, 246)",

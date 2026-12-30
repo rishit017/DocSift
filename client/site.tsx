@@ -101,24 +101,42 @@ const cells = [
     "Choose the columns and download reviewed records as CSV, XLSX or JSON.",
   ],
 ];
+const repo = "https://github.com/rishit017/DocShift";
+const dates = [
+  ["2025-04-03", "April 3, 2025"],
+  ["2025-03-04", "March 4, 2025"],
+  ["custom", "Custom date"],
+];
 function Replay() {
-  const [date, set] = useState("2025-04-03"),
+  const [choice, select] = useState(dates[0][0]),
+    [custom, set] = useState(""),
     [done, confirm] = useState(false);
+  const date = choice === "custom" ? custom : choice;
   return (
-    <section className="replay section" id="sample">
+    <section
+      className={"replay section " + (done ? "confirmed" : "")}
+      id="sample"
+    >
       <div className="grid">
-        <img
-          loading="lazy"
-          src="/receipt.png"
-          alt="Atlas Works receipt 72032 dated 03/04/2025, CAD 3085.50"
-        />
+        <div className="receipt">
+          <img
+            width="1597"
+            height="1800"
+            loading="lazy"
+            src="/receipt.png"
+            alt="Atlas Works receipt 72032 dated 03/04/2025, CAD 3085.50"
+          />
+          <div className="dateMark" key={date}>
+            <span>{date || "Choose date"}</span>
+          </div>
+        </div>
       </div>
       <div className="stack">
         <span className="mono">Synthetic sample replay / receipt-14.pdf</span>
         <h2>Which date is correct?</h2>
         <p>
-          The scan reads <b>03/04/2025</b>. DocSift suggested April 3, but March
-          4 is possible too. Confirm the candidate or enter a correction.
+          The scan reads <b>03/04/2025</b>. DocSift suggested April 3. Choose
+          how to interpret the date before exporting.
         </p>
         <form
           className="stack"
@@ -126,32 +144,60 @@ function Replay() {
             e.preventDefault();
             confirm(true);
           }}
+          onReset={() => {
+            select(dates[0][0]);
+            set("");
+            confirm(false);
+          }}
         >
-          <label>
+          <fieldset className="options" aria-label="Date interpretation">
+            {dates.map(([key, label]) => (
+              <label key={key}>
+                <input
+                  type="radio"
+                  name="interpretation"
+                  checked={choice === key}
+                  onChange={() => {
+                    select(key);
+                    confirm(false);
+                  }}
+                />
+                {label}
+              </label>
+            ))}
+          </fieldset>
+          <label className="dateEntry">
             Receipt date
             <input
               type="date"
               required
+              min="0001-01-01"
+              max="9999-12-31"
               value={date}
               onChange={(e) => {
+                select("custom");
                 set(e.target.value);
                 confirm(false);
               }}
             />
           </label>
-          <button className="primary">
-            Confirm and preview row <ArrowRight />
-          </button>
-        </form>
-        {done && (
-          <output>
-            <small>CSV preview</small>
+          <div className="row">
+            <button className="primary" disabled={done}>
+              {done ? "Date confirmed" : "Confirm and preview row"}
+              <ArrowRight />
+            </button>
+            <button type="reset">Reset</button>
+          </div>
+          <output aria-live="polite">
+            <small>
+              {done ? "Confirmed CSV preview" : "CSV preview · unconfirmed"}
+            </small>
             <br />
             receipt,vendor,date,currency,total
             <br />
-            72032,Atlas Works,{date},CAD,3085.50
+            72032,Atlas Works,<b>{date}</b>,CAD,3085.50
           </output>
-        )}
+        </form>
       </div>
     </section>
   );
@@ -166,7 +212,7 @@ export function Public({ signed }: { signed: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const go = signed ? "/dashboard" : "/register";
   const features = useLocation().pathname === "/features";
-  const current = stages[index];
+
   function close() {
     show(false);
     toggle(false);
@@ -196,16 +242,14 @@ export function Public({ signed }: { signed: boolean }) {
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      root.current
-        ?.querySelectorAll("section h2")
-        .forEach((h) =>
-          gsap.from(h, {
-            scrollTrigger: { trigger: h, start: "top 96%", once: true },
-            y: 12,
-            opacity: 0,
-            duration: 0.45,
-          }),
-        );
+      root.current?.querySelectorAll("section h2").forEach((h) =>
+        gsap.from(h, {
+          scrollTrigger: { trigger: h, start: "top 96%", once: true },
+          y: 12,
+          opacity: 0,
+          duration: 0.45,
+        }),
+      );
     });
     const observer = new IntersectionObserver((entries) =>
       entries.forEach((e) =>
@@ -327,9 +371,15 @@ export function Public({ signed }: { signed: boolean }) {
             Turn PDFs and scans into structured data. Check each field against
             the original, then export the records you approve.
           </p>
-          <Link className="btn primary" to={go}>
-            Launch workspace <ArrowRight />
-          </Link>
+          <div className="heroActions">
+            <Link className="btn primary" to={go}>
+              Launch workspace <ArrowRight />
+            </Link>
+            <a className="btn" href="#sample">
+              <ScanLine />
+              Try a sample
+            </a>
+          </div>
         </div>
         <Reading />
         <section className="section" id="workflow">
@@ -371,16 +421,20 @@ export function Public({ signed }: { signed: boolean }) {
                 </div>
               ))}
             </div>
-            <article key={index} aria-live="polite">
-              <h3>{current[1]}</h3>
-              <p>{current[2]}</p>
-              {current.slice(3).map((t) => (
-                <div key={t}>{t}</div>
+            <div className="stageNotes" aria-live="polite">
+              {stages.map((current, i) => (
+                <article key={i} aria-hidden={i !== index}>
+                  <h3>{current[1]}</h3>
+                  <p>{current[2]}</p>
+                  {current.slice(3).map((t) => (
+                    <div key={t}>{t}</div>
+                  ))}
+                </article>
               ))}
-            </article>
+            </div>
           </div>
         </section>
-        <section className="section">
+        <section className="section" id="capabilities">
           <span className="mono">02 / Capabilities</span>
           <h2>Inside DocSift</h2>
           <div className="cells">
@@ -403,12 +457,38 @@ export function Public({ signed }: { signed: boolean }) {
             AI service receives your files.
           </p>
         </section>
+        <section className="closing">
+          <div>
+            <span className="mono">Your workspace</span>
+            <h2>Ready to review your first document?</h2>
+          </div>
+          <Link className="btn primary" to={go}>
+            Launch workspace <ArrowRight />
+          </Link>
+        </section>
       </main>
-      <footer className="wrap bar">
+      <footer className="wrap foot">
         <Logo />
-        <span className="grow" />
-        <Link to="/features">Features</Link>
-        <a href="#sample">Sample review</a>
+        <div>
+          <strong>Product</strong>
+          <a href="#workflow">Workflow</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#sample">Sample review</a>
+        </div>
+        <div>
+          <strong>Resources</strong>
+          <a href={repo + "/blob/main/docs/setup.md"}>Local setup</a>
+          <a href={repo + "/blob/main/docs/architecture.md"}>Architecture</a>
+          <a href={repo + "/blob/main/docs/deployment.md"}>Deployment guide</a>
+        </div>
+        <div>
+          <strong>Project</strong>
+          <a href={repo}>
+            GitHub <ArrowUpRight />
+          </a>
+          <a href={repo + "/blob/main/docs/evaluation.md"}>Extraction tests</a>
+          <a href="#privacy">Privacy</a>
+        </div>
       </footer>
     </div>
   );
