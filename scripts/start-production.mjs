@@ -16,7 +16,6 @@ const required = [
   "AWS_REGION",
   "AWS_ACCESS_KEY_ID",
   "AWS_SECRET_ACCESS_KEY",
-  "DEMO_INVITE_CODE",
 ];
 for (const key of required)
   if (!env[key]) throw Error("Missing configuration: " + key);
@@ -32,8 +31,6 @@ if (
   throw Error(
     "APP_ORIGIN must be the exact HTTPS origin, without a trailing slash.",
   );
-if (env.DEMO_INVITE_CODE.length < 20)
-  throw Error("Provide a random DEMO_INVITE_CODE of at least 20 characters.");
 await access("client/dist/index.html");
 const children = new Set();
 let stopping = false;

@@ -1,6 +1,6 @@
 # Deployment considerations
 
-For the controlled Render demo, follow [the Render guide](render.md). The notes below describe broader hosting considerations.
+For the Render demo with public registration, follow [the Render guide](render.md). The notes below describe broader hosting considerations.
 Use the development launcher on a trusted workstation only. It runs a Vite server, a bundled PostgreSQL cluster under the signed-in user and local workers. The MVP has no public deployment, email verification, password recovery, antivirus, centralized audit trail or tenant administration.
 
 For a managed installation:
