@@ -117,7 +117,7 @@ def parse(pages, template=None):
         collect(key, matches)
 
     if kind in ('Invoice', 'Receipt'):
-        labeled('Vendor', 'vendor|supplier|seller|merchant|store|from')
+        labeled('Vendor', r'vendor|supplier|seller|merchant|store(?=\s*[:#])|from(?=\s*[:#])')
         for key, matches in financial_metadata(kind, lines).items():
             collect(key, matches)
         currencies = []

@@ -36,7 +36,11 @@ export const template = z.object({
     .max(25)
     .refine((v) => new Set(v.map((x) => x.toLowerCase())).size === v.length),
 });
+const fraction = z.number().min(0).max(1);
+const box = z.tuple([fraction, fraction, fraction, fraction]);
 const source = z.object({
+  bbox: box.optional(),
+  labelBox: box.optional(),
   line: z.string(),
   page: z.number().int().positive(),
 });

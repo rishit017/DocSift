@@ -4,6 +4,8 @@ import os
 import pymupdf as pdf
 from PIL import Image, ImageOps
 from .rules import parse
+from .camera import prepare
+from .layout import words, apply_layout
 
 DATA = Path(os.getenv('TESSDATA_PREFIX', '.local/tessdata'))
 LIMIT = 16_000_000
@@ -56,25 +58,36 @@ def preview(data, ext, page):
     return image(data).tobytes('png')
 
 
-def ocr(pix):
+def photo(data):
+    with Image.open(BytesIO(data)) as im:
+        im.thumbnail((2048, 2048))
+        ImageOps.exif_transpose(im, in_place=True)
+        gray, original = prepare(im)
+    rgb = gray.convert('RGB')
+    return pdf.Pixmap(pdf.csRGB, *rgb.size, rgb.tobytes(), False), original
+
+
+def ocr(pix, original=None):
     if not (DATA / 'eng.traineddata').is_file():
         raise ValueError('English OCR unavailable. Run npm run setup:ocr, then retry.')
     pix.set_dpi(200, 200)
     with pdf.open(stream=pix.pdfocr_tobytes(language='eng', tessdata=str(DATA)), filetype='pdf') as doc:
-        return doc[0].get_text(sort=True)
+        page = doc[0]
+        return page.get_text(sort=True), words(page, original)
 
 
 def extract(data, ext, config):
-    texts, methods, warnings = [], [], []
+    texts, methods, warnings, layouts = [], [], [], []
 
-    def read(text, render):
+    def read(text, tokens, render):
         method = 'PDF text'
         if len(''.join(text.split())) < 24:
             if config.get('ocr', True):
                 try:
-                    alternative = ocr(render())
+                    alternative, boxes = ocr(*render())
                     if alternative.strip():
                         text, method = alternative, 'OCR'
+                        tokens = boxes
                 except Exception:
                     warnings.append('OCR unavailable or failed. Check English data and retry.')
             else:
@@ -82,16 +95,18 @@ def extract(data, ext, config):
         if len(text) > 40000:
             warnings.append(f'Page {len(texts)+1} truncated after 40,000 characters.')
         texts.append(text[:40000].replace('\x00','\ufffd'))
+        layouts.append(tokens)
         methods.append(method if text.strip() else 'No text')
         if not text.strip():
             warnings.append(f'No text on page {len(texts)}.')
     if ext == 'pdf':
         with pdf.open(stream=data, filetype='pdf') as doc:
             for page in doc:
-                read(page.get_text(sort=True), lambda: raster(page))
+                read(page.get_text(sort=True), words(page), lambda: (raster(page),))
     else:
-        read('', lambda: image(data))
+        read('', [], lambda: photo(data))
     result = parse(texts, config.get('template'))
+    apply_layout(result, layouts)
     if 'OCR' in methods:
         for k, v in result['values'].items():
             if v:

@@ -30,7 +30,7 @@ Open [DocSift](http://127.0.0.1:5173) using the numeric loopback address. Regist
 
 ## Scope
 
-The review queue and job state persist across restarts. Extraction uses explicit English patterns. Missing values stay blank. Ambiguous numeric dates use a flagged day-first candidate. A bare dollar sign never decides the currency. The account currency is an optional manual shortcut. A document with unreadable text enters Failed and retains its original for preview or retry. Arbitrary tables, handwritten text, decimal-comma money and unlabeled semantic inference are outside the supported layouts.
+The review queue and job state persist across restarts. Extraction uses explicit English patterns. Missing values stay blank. Ambiguous numeric dates use a flagged day-first candidate. A bare dollar sign never decides the currency. The account currency is an optional manual shortcut. A document with unreadable text enters Failed and retains its original for preview or retry. The reader uses PDF and OCR word positions to link nearby labels and values. It flags inferred seller headings for review and accepts simple decimal commas with two fractional digits. Single-page item tables require positive integer quantities, matching line amounts and a matching subtotal. Handwriting, complex tables and mixed number formats still need manual review.
 
 The [evaluation report](docs/evaluation.md) covers 36 synthetic financial documents and identifies misses. See [architecture](docs/architecture.md) for the API, validation, storage and job design, and [deployment](docs/deployment.md) before any shared use. Local development is not a hardened deployment.
 

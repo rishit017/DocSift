@@ -245,6 +245,8 @@ routes.put("/documents/:id/review", async (req, res) => {
   draft.items.forEach((row, i) => {
     row.page = original.items[i].page;
     row.line = original.items[i].line;
+    row.bbox = original.items[i].bbox;
+    row.labelBox = original.items[i].labelBox;
   });
   for (const key in draft.values) draft.values[key] = draft.values[key].trim();
   if (reviewed && Object.keys(issues(doc.kind, draft)).length)
